@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Battle_with_a_monster.MainPage"
+             xmlns:local ="clr-namespace:Battle_with_a_monster.ViewModels"
+             x:DataType="local:MainViewModel">
+    <ContentPage.BindingContext>
+        <local:MainViewModel/>
+    </ContentPage.BindingContext>
+    <!--Основной проект-->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Text="Бой против монстров" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="3"/>
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+
+            <!--Контейнер полностью про игрока-->
+            <Border Grid.Column="0" Stroke="Grey" BackgroundColor="#F7FFF7" Margin="10,0" Padding="20">
+
+                <Grid Grid.Column="0" >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0" Text="{Binding NamePlayer}" FontSize="17" FontAttributes="Bold"/>
+                    <Label x:Name="HealthPlayer" Grid.Row="1" Text="{Binding HealthPlayer}" FontSize="12" />
+                    <ProgressBar x:Name="PlayerProgressBar" Progress="{Binding ProgressPlayer}" Grid.Row="2" ProgressColor="Purple"></ProgressBar>
+                    <!--<BoxView Grid.Row="2" Color="Purple"/>-->
+                    <Label x:Name="StrengthPlayer" Grid.Row="3" Text="{Binding StrengthPlayer}" TextColor="Grey" FontSize="10" />
+                </Grid>
+
+            </Border>
+
+            <!--Линия между игроком и монстром-->
+            <BoxView Grid.Column="1"/>
+
+            <!--Контейнер полностью про монстра-->
+            <Border Grid.Column="2" Stroke="Grey" BackgroundColor="#FFF7F7" Margin="10,0" Padding="20">
+
+                <Grid Grid.Column="2" >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Label x:Name="NameMonster" Grid.Row="0" Text="{Binding NameMonster}" FontSize="17" FontAttributes="Bold"/>
+                    <Label x:Name="HealthMonster" Grid.Row="1" Text="{Binding HealthMonster}" FontSize="12" />
+                    <ProgressBar x:Name="MonsterProgressBar" Progress="{Binding ProgressMonster}" Grid.Row="2" ProgressColor="Purple"></ProgressBar>
+                    <!--<BoxView Grid.Row="2" Color="Purple"/>-->
+                    <Label x:Name="StrengthMonster" Grid.Row="3" Text="{Binding StrengthMonster}" TextColor="Grey" FontSize="10" />
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+        <!--Кнопки-->
+        <FlexLayout Grid.Row="2" Direction="Row" Wrap="Wrap" JustifyContent="Center" >
+            <Button Text="Атаковать" Margin="5, 10" WidthRequest="120" HeightRequest="40" IsEnabled="False"
+                    Command="{Binding AttackCommand}"/>
+            <Button Text="Вылечиться" Margin="5, 10" WidthRequest="120" HeightRequest="40" IsEnabled="False"
+                    Command="{Binding HealingCommand}"/>
+            <Button Text="Супер-атака" Margin="5, 10" WidthRequest="120" HeightRequest="40" IsEnabled="False"
+                    Command="{Binding SuperAttackCommand}"/>
+            <Button Text="Новая игра" Margin="5, 10" WidthRequest="120" HeightRequest="40" IsEnabled="True"
+                    Command="{Binding NewGameCommand}"/>
+        </FlexLayout>
+        <!--Поле боя-->
+        <Border Grid.Row="3" Stroke="#808080" Margin="10" Padding="20">
+            <ScrollView>
+                <Label x:Name="InformationBoard" Text="Бой начат..."/>
+            </ScrollView>
+
+        </Border>
+    </Grid>
+
+</ContentPage>
